@@ -24,8 +24,8 @@
     width: auto;
     height: auto;
     max-width: min(100%, 144mm);
-    /* A4 height minus the two page margins. */
-    max-height: 273mm;
+    /* Leave room for print layout rounding, even if the browser uses Letter. */
+    max-height: 250mm;
     margin-inline: auto;
     break-inside: avoid;
   }

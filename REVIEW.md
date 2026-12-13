@@ -67,3 +67,9 @@
 - Mocked service worker checks resolved all 21 precache URLs to bundle files under both `/` and `/tool-nota-yape/`. The checks exercised cache hits, network fallback, cross-origin bypass, and cleanup limited to the active deployment scope.
 - The Spanish copy checklist is available for native review, and the README includes deployment instructions and the two-minute smoke test. Native copy approval, live GitHub Pages deployment, and real-browser offline and export behavior remain unverified.
 - The sign-off covers the working tree. The Git branch still lacks untracked bundle files from prior tasks, and Git cannot create `.git/index.lock` (Operation not permitted).
+
+### PDF pagination QA fix (fb-20261213-130735) — 2026-12-13T13:22:54-05:00
+
+- The print-only canvas height cap is 250 mm, leaving 23 mm on A4 and 5.4 mm on Letter after the 12 mm page margins. The browser scales the entire receipt canvas proportionally, including the footer. The service worker cache version was bumped so existing installations can receive the updated stylesheet.
+- All 38 Node tests, all 14 JavaScript syntax checks, the static verifier, and the diff whitespace check passed. Headless Chrome exited before generating a PDF. Safari print output remains unverified.
+- Git denied creation of `.git/index.lock`, so staging and committing are blocked.

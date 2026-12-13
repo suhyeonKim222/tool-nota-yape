@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const CACHE_PREFIX = `tool-nota-yape:${scope.pathname}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 
 const PRECACHE_ASSETS = [
   './',

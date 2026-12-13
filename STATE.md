@@ -4,16 +4,10 @@ branch: auto/agent-work
 current_status: BLOCKED
 current_phase: 3
 next_task: none
-last_completed_task: "[phase:3][tier:L2][role:review] Run full automated verification (node --test tests/*.test.mjs and python3 scripts/verify_static.py), verify GitHub Pages bundle integrity in docs/, and record final Phase 3 sign-off in REVIEW.md."
-last_verified_at: "2026-12-13T09:13:29Z"
+last_completed_task: "[phase:fix][tier:L2][role:fix] Address PDF pagination QA feedback (fb-20261213-130735)."
+last_verified_at: "2026-12-13T13:22:54-05:00"
 blockers:
-  - "The Phase 3 final review passed in the working tree. Its commit is blocked because Git cannot create .git/index.lock (Operation not permitted)."
-  - "The static verification task is complete in the working tree. Its commit is pending because Git cannot create .git/index.lock (Operation not permitted)."
-  - "The offline PWA commit is pending because the workspace grants read-only access to .git and Git cannot create .git/index.lock (Operation not permitted)."
-  - "The Phase 2 review commit is pending because the workspace grants read-only access to .git and Git cannot create .git/index.lock (Operation not permitted)."
-  - "The earlier UI controller commit remains pending for the same reason."
-  - "The Spanish copy checklist task is complete and verified, but its commit is blocked because Git cannot create .git/index.lock (Operation not permitted)."
-  - "The README task is complete and verified, but commit is blocked because Git cannot create .git/index.lock (Operation not permitted)."
+  - "The PDF pagination fix passed automated checks and is pending commit. Git cannot create .git/index.lock (Operation not permitted)."
 ---
 
 # STATE.md — Relay-Hub Execution State
@@ -54,9 +48,10 @@ blockers:
 - Added the dependency-free static bundle verifier and Node tests covering the live working tree and temporary copies with deliberate regressions.
 
 ## Next Action
-All checklist tasks are complete in the working tree. The review commit is pending writable Git metadata.
+Commit the PDF pagination fix for `fb-20261213-130735` when Git metadata is writable.
 
 ## Completed Tasks
+- Addressed `fb-20261213-130735` by capping the print canvas at 250 mm and updating the offline cache version. The cap leaves 23 mm of clearance on A4 and 5.4 mm on Letter with the 12 mm print margins.
 - `[phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json and scaffold required directories.`
 - `[phase:1][tier:L2][role:impl] Implement docs/js/core/currencies.js with PEN (S/ default), USD, COP, and MXN definitions, integer minor-unit (centavos) conversion helpers, and locale-safe currency formatting.`
 - `[phase:1][tier:L3][role:impl] Implement docs/js/core/calculator.js with deterministic integer-centavos line-item, percentage/fixed discount clamping, delivery fee, and IGV/tax (none, included, excluded) calculations plus strict input validation.`
@@ -127,3 +122,5 @@ All checklist tasks are complete in the working tree. The review commit is pendi
 - README: documented product pitch, features, zero-cost/local-first architecture, local serving, GitHub Pages and Cloudflare Pages deployment, automated checks, and a two-minute smoke test. The README task is complete; its commit is pending because Git cannot create `.git/index.lock` (Operation not permitted).
 
 - Phase 3 final verification: all 38 Node tests, the standalone static verifier, and all 14 JavaScript syntax checks passed. Bundle checks verified `.nojekyll`, manifest scope and icon dimensions, and mocked Service Worker precaching and cache behavior at both the root and repository subpath. Live deployment and browser checks remain unverified.
+
+- PDF pagination verification: all 38 Node tests, all 14 JavaScript syntax checks, the static verifier, and the diff whitespace check passed. Headless Chrome exited before generating a PDF. Safari print output remains unverified.
