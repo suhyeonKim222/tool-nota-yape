@@ -2,10 +2,10 @@
 project: tool-nota-yape
 branch: auto/agent-work
 current_status: ready
-current_phase: 1
-next_task: "[phase:1][tier:L2][role:test] Write unit tests in tests/core.test.mjs using node:test covering currencies, calculator edge cases (rounding, discount clamping, IGV modes), receipt numbering, templates/license hook, and CSV formula-injection safety."
-last_completed_task: "[phase:1][tier:L2][role:impl] Implement docs/js/core/csv.js for monthly and filtered sales history CSV export with UTF-8 BOM, RFC 4180 quoting, spreadsheet formula-injection neutralization, and monthly summary aggregation."
-last_verified_at: "2026-12-13T08:33:50Z"
+current_phase: 2
+next_task: "[phase:2][tier:L2][role:impl] Implement docs/js/storage/image-compress.js for client-side canvas resizing and compression of uploaded store logos and crisp high-contrast Yape/Plin QR images with strict MIME validation and size budgets."
+last_completed_task: "[phase:2][tier:L2][role:impl] Implement docs/js/storage/store.js with versioned localStorage persistence (business profile, product catalog, sequence counters, capped receipt history, template preferences) and automatic in-memory fallback on quota or privacy errors."
+last_verified_at: "2026-12-13T08:39:31Z"
 blockers: []
 ---
 
@@ -23,9 +23,11 @@ blockers: []
 
 - Added monthly and filtered CSV export for normalized receipts. Monthly sales summaries exclude quotes and group totals by currency and minor-unit precision.
 
+- Implemented versioned local storage for profiles, products, counters, up to 200 recent receipts and template preferences, with an in-memory fallback and a Spanish notice.
+
 ## Next Action
 Execute the next unchecked task in `TASKS.md`:
-- `[phase:1][tier:L2][role:test] Write unit tests in tests/core.test.mjs using node:test covering currencies, calculator edge cases (rounding, discount clamping, IGV modes), receipt numbering, templates/license hook, and CSV formula-injection safety.`
+- `[phase:2][tier:L2][role:impl] Implement docs/js/storage/image-compress.js for client-side canvas resizing and compression of uploaded store logos and crisp high-contrast Yape/Plin QR images with strict MIME validation and size budgets.`
 
 ## Completed Tasks
 - `[phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json and scaffold required directories.`
@@ -38,6 +40,8 @@ Execute the next unchecked task in `TASKS.md`:
 
 - `[phase:1][tier:L2][role:impl] Implement docs/js/core/csv.js for monthly and filtered sales history CSV export with UTF-8 BOM, RFC 4180 quoting, spreadsheet formula-injection neutralization, and monthly summary aggregation.`
 
+- `[phase:2][tier:L2][role:impl] Implement docs/js/storage/store.js with versioned localStorage persistence (business profile, product catalog, sequence counters, capped receipt history, template preferences) and automatic in-memory fallback on quota or privacy errors.`
+
 ## Environment Notes
 - Node.js verified available (`v26.12.0`, native `node --test` supported).
 - Python verified available (`Python 3.12.14`).
@@ -49,3 +53,4 @@ Execute the next unchecked task in `TASKS.md`:
 - Receipt verification: all core modules passed syntax checks and six focused Node tests passed. The repository test command discovered zero test files.
 - Template verification: all core modules passed syntax checks and four focused Node tests passed. The repository test command discovered zero test files.
 - CSV verification: all five core modules passed syntax checks. Five focused Node checks passed for BOM, RFC 4180 escaping, formula neutralization, filtering, mixed-currency summaries, exact decimal formatting, and overflow. The repository test command discovered zero test files.
+- Storage verification: all 13 repository tests, all six JavaScript module syntax checks, and five focused mocked-storage checks passed.

@@ -15,7 +15,7 @@ All tasks are atomic, self-verifiable in a single CLI session, and ordered by de
 
 ## Phase 2: Mobile-First Spanish UI, Canvas PNG Renderer & LocalStorage
 
-- [ ] [phase:2][tier:L2][role:impl] Implement docs/js/storage/store.js with versioned localStorage persistence (business profile, product catalog, sequence counters, capped receipt history, template preferences) and automatic in-memory fallback on quota or privacy errors.
+- [x] [phase:2][tier:L2][role:impl] Implement docs/js/storage/store.js with versioned localStorage persistence (business profile, product catalog, sequence counters, capped receipt history, template preferences) and automatic in-memory fallback on quota or privacy errors.
 - [ ] [phase:2][tier:L2][role:impl] Implement docs/js/storage/image-compress.js for client-side canvas resizing and compression of uploaded store logos and crisp high-contrast Yape/Plin QR images with strict MIME validation and size budgets.
 - [ ] [phase:2][tier:L2][role:test] Write unit tests in tests/storage.test.mjs with a mocked Storage adapter covering profile/catalog/history CRUD, counter increments, corrupted JSON recovery, and QuotaExceededError fallback behavior.
 - [ ] [phase:2][tier:L3][role:impl] Implement docs/js/render/canvas-renderer.js with pure dynamic layout-metric computation and 2x high-resolution HTML5 Canvas 2D rendering for both free templates, skin tokens, wrapped item rows, optional logo/Yape/Plin QR card, and non-fiscal footer.
