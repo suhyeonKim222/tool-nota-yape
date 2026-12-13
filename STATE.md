@@ -3,9 +3,9 @@ project: tool-nota-yape
 branch: auto/agent-work
 current_status: ready
 current_phase: 1
-next_task: "[phase:1][tier:L3][role:impl] Implement docs/js/core/calculator.js with deterministic integer-centavos line-item, percentage/fixed discount clamping, delivery fee, and IGV/tax (none, included, excluded) calculations plus strict input validation."
-last_completed_task: "[phase:1][tier:L2][role:impl] Implement docs/js/core/currencies.js with PEN (S/ default), USD, COP, and MXN definitions, integer minor-unit (centavos) conversion helpers, and locale-safe currency formatting."
-last_verified_at: "2026-12-13T08:25:59Z"
+next_task: "[phase:1][tier:L2][role:impl] Implement docs/js/core/receipt.js with Nota de Venta and Cotización document normalization, monotonic sequence number formatting (NV-YYYY-0001 / COT-YYYY-0001), LATAM date formatting, and mandatory non-fiscal disclaimer constants."
+last_completed_task: "[phase:1][tier:L3][role:impl] Implement docs/js/core/calculator.js with deterministic integer-centavos line-item, percentage/fixed discount clamping, delivery fee, and IGV/tax (none, included, excluded) calculations plus strict input validation."
+last_verified_at: "2026-12-13T08:27:53Z"
 blockers: []
 ---
 
@@ -15,14 +15,16 @@ blockers: []
 - Planning documents (`SPEC.md`, `TASKS.md`, `AGENTS.md`, `STATE.md`, `REVIEW.md`) are initialized and aligned with `BRIEF.md`.
 - Created the zero-dependency ESM package configuration and requested directory scaffold.
 - Implemented PEN, USD, COP, and MXN currency definitions, minor-unit conversions, and locale-aware formatting.
+- Implemented calculateTotals with positive integer quantities, major-unit money inputs, percentage points, and safe integer minor-unit outputs.
 
 ## Next Action
 Execute the next unchecked task in `TASKS.md`:
-- `[phase:1][tier:L3][role:impl] Implement docs/js/core/calculator.js with deterministic integer-centavos line-item, percentage/fixed discount clamping, delivery fee, and IGV/tax (none, included, excluded) calculations plus strict input validation.`
+- `[phase:1][tier:L2][role:impl] Implement docs/js/core/receipt.js with Nota de Venta and Cotización document normalization, monotonic sequence number formatting (NV-YYYY-0001 / COT-YYYY-0001), LATAM date formatting, and mandatory non-fiscal disclaimer constants.`
 
 ## Completed Tasks
 - `[phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json and scaffold required directories.`
 - `[phase:1][tier:L2][role:impl] Implement docs/js/core/currencies.js with PEN (S/ default), USD, COP, and MXN definitions, integer minor-unit (centavos) conversion helpers, and locale-safe currency formatting.`
+- `[phase:1][tier:L3][role:impl] Implement docs/js/core/calculator.js with deterministic integer-centavos line-item, percentage/fixed discount clamping, delivery fee, and IGV/tax (none, included, excluded) calculations plus strict input validation.`
 
 ## Environment Notes
 - Node.js verified available (`v26.12.0`, native `node --test` supported).
@@ -31,3 +33,4 @@ Execute the next unchecked task in `TASKS.md`:
 - Verification: `npm test` completed successfully; no test files exist yet, so Node reported 0 tests and 0 failures.
 - The earlier scaffold files and its checklist change remain uncommitted.
 - Currency verification: module syntax and four focused Node tests passed. The repository test discovery found no test files yet.
+- Calculator verification: `node --check docs/js/core/calculator.js` and six inline Node tests passed (line rounding, discounts, delivery, IGV modes, COP, invalid inputs and overflow). `node --test tests/*.test.mjs` discovered zero repository tests.
