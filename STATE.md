@@ -3,9 +3,9 @@ project: tool-nota-yape
 branch: auto/agent-work
 current_status: ready
 current_phase: 2
-next_task: "[phase:2][tier:L2][role:impl] Implement docs/js/render/exporter.js for PNG download with sanitized filenames, Web Share API file sharing with graceful fallback, WhatsApp plain-text summary builder, and print/PDF trigger."
-last_completed_task: "[phase:2][tier:L3][role:impl] Implement docs/js/render/canvas-renderer.js with pure dynamic layout-metric computation and 2x high-resolution HTML5 Canvas 2D rendering for both free templates, skin tokens, wrapped item rows, optional logo/Yape/Plin QR card, and non-fiscal footer."
-last_verified_at: "2026-12-13T08:46:50Z"
+next_task: "[phase:2][tier:L2][role:test] Write unit tests in tests/render.test.mjs verifying receipt layout metrics, line wrapping, template rendering helpers, filename sanitization, and WhatsApp text summary formatting without a browser DOM."
+last_completed_task: "[phase:2][tier:L2][role:impl] Implement docs/js/render/exporter.js for PNG download with sanitized filenames, Web Share API file sharing with graceful fallback, WhatsApp plain-text summary builder, and print/PDF trigger."
+last_verified_at: "2026-12-13T08:49:15Z"
 blockers: []
 ---
 
@@ -29,9 +29,11 @@ blockers: []
 
 - Implemented pure receipt layout and 2x canvas rendering with wrapped rows, template tokens, local seller images, and Spanish privacy and non-fiscal footers.
 
+- Added PNG downloads, native file sharing with a download and text fallback, Spanish WhatsApp summaries, and a print container trigger.
+
 ## Next Action
 Execute the next unchecked task in the working tree:
-- `[phase:2][tier:L2][role:impl] Implement docs/js/render/exporter.js for PNG download with sanitized filenames, Web Share API file sharing with graceful fallback, WhatsApp plain-text summary builder, and print/PDF trigger.`
+- `[phase:2][tier:L2][role:test] Write unit tests in tests/render.test.mjs verifying receipt layout metrics, line wrapping, template rendering helpers, filename sanitization, and WhatsApp text summary formatting without a browser DOM.`
 
 ## Completed Tasks
 - `[phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json and scaffold required directories.`
@@ -50,6 +52,8 @@ Execute the next unchecked task in the working tree:
 
 - `[phase:2][tier:L3][role:impl] Implement docs/js/render/canvas-renderer.js with pure dynamic layout-metric computation and 2x high-resolution HTML5 Canvas 2D rendering for both free templates, skin tokens, wrapped item rows, optional logo/Yape/Plin QR card, and non-fiscal footer.`
 
+- `[phase:2][tier:L2][role:impl] Implement docs/js/render/exporter.js for PNG download with sanitized filenames, Web Share API file sharing with graceful fallback, WhatsApp plain-text summary builder, and print/PDF trigger.`
+
 ## Environment Notes
 - Node.js verified available (`v26.12.0`, native `node --test` supported).
 - Python verified available (`Python 3.12.14`).
@@ -64,3 +68,4 @@ Execute the next unchecked task in the working tree:
 - Storage verification: all 13 repository tests, all six JavaScript module syntax checks, and five focused mocked-storage checks passed.
 - Image compression verification: all 13 repository tests, all seven JavaScript module syntax checks, and six focused mocked-canvas checks passed. Headless Chrome did not produce a smoke-test result, so browser rendering and payment-app scanning are unverified.
 - Renderer verification: all eight application modules passed `node --check`, all 20 working-tree tests passed, and eight inline mocked-canvas scenarios passed across sales, quotes and four skins. Browser output and QR scanning remain unverified.
+- Exporter verification: all 20 working-tree tests and all nine application module syntax checks passed. Seven focused checks passed for filenames, PEN and COP summaries, PNG encoding and download, share success and fallback, and print setup. Device share sheets and PDF output remain unverified.
