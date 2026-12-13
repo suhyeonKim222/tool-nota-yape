@@ -3,9 +3,9 @@ project: tool-nota-yape
 branch: auto/agent-work
 current_status: ready
 current_phase: 1
-next_task: "[phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json (\"type\": \"module\", test scripts) and scaffold docs/js/core, docs/js/storage, docs/js/render, docs/js/ui, docs/css, docs/assets, tests, and scripts directories."
-last_completed_task: none
-last_verified_at: none
+next_task: "[phase:1][tier:L3][role:impl] Implement docs/js/core/calculator.js with deterministic integer-centavos line-item, percentage/fixed discount clamping, delivery fee, and IGV/tax (none, included, excluded) calculations plus strict input validation."
+last_completed_task: "[phase:1][tier:L2][role:impl] Implement docs/js/core/currencies.js with PEN (S/ default), USD, COP, and MXN definitions, integer minor-unit (centavos) conversion helpers, and locale-safe currency formatting."
+last_verified_at: "2026-12-13T08:25:59Z"
 blockers: []
 ---
 
@@ -13,17 +13,21 @@ blockers: []
 
 ## Current Summary
 - Planning documents (`SPEC.md`, `TASKS.md`, `AGENTS.md`, `STATE.md`, `REVIEW.md`) are initialized and aligned with `BRIEF.md`.
-- Application source code has not been implemented yet.
-- Ready to begin **Phase 1: Core Calculation & Receipt Model + Unit Tests**.
+- Created the zero-dependency ESM package configuration and requested directory scaffold.
+- Implemented PEN, USD, COP, and MXN currency definitions, minor-unit conversions, and locale-aware formatting.
 
 ## Next Action
-Execute the first unchecked task in `TASKS.md`:
-- `[phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json ("type": "module", test scripts) and scaffold docs/js/core, docs/js/storage, docs/js/render, docs/js/ui, docs/css, docs/assets, tests, and scripts directories.`
+Execute the next unchecked task in `TASKS.md`:
+- `[phase:1][tier:L3][role:impl] Implement docs/js/core/calculator.js with deterministic integer-centavos line-item, percentage/fixed discount clamping, delivery fee, and IGV/tax (none, included, excluded) calculations plus strict input validation.`
 
 ## Completed Tasks
-- _(None yet)_
+- `[phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json and scaffold required directories.`
+- `[phase:1][tier:L2][role:impl] Implement docs/js/core/currencies.js with PEN (S/ default), USD, COP, and MXN definitions, integer minor-unit (centavos) conversion helpers, and locale-safe currency formatting.`
 
 ## Environment Notes
 - Node.js verified available (`v26.12.0`, native `node --test` supported).
 - Python verified available (`Python 3.12.14`).
 - Zero external runtime dependencies or build tools permitted ($0 / offline-first constraint).
+- Verification: `npm test` completed successfully; no test files exist yet, so Node reported 0 tests and 0 failures.
+- The earlier scaffold files and its checklist change remain uncommitted.
+- Currency verification: module syntax and four focused Node tests passed. The repository test discovery found no test files yet.

@@ -5,7 +5,7 @@ All tasks are atomic, self-verifiable in a single CLI session, and ordered by de
 ## Phase 1: Core Calculation & Receipt Model + Unit Tests
 
 - [ ] [phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json ("type": "module", test scripts) and scaffold docs/js/core, docs/js/storage, docs/js/render, docs/js/ui, docs/css, docs/assets, tests, and scripts directories.
-- [ ] [phase:1][tier:L2][role:impl] Implement docs/js/core/currencies.js with PEN (S/ default), USD, COP, and MXN definitions, integer minor-unit (centavos) conversion helpers, and locale-safe currency formatting.
+- [x] [phase:1][tier:L2][role:impl] Implement docs/js/core/currencies.js with PEN (S/ default), USD, COP, and MXN definitions, integer minor-unit (centavos) conversion helpers, and locale-safe currency formatting.
 - [ ] [phase:1][tier:L3][role:impl] Implement docs/js/core/calculator.js with deterministic integer-centavos line-item, percentage/fixed discount clamping, delivery fee, and IGV/tax (none, included, excluded) calculations plus strict input validation.
 - [ ] [phase:1][tier:L2][role:impl] Implement docs/js/core/receipt.js with Nota de Venta and Cotización document normalization, monotonic sequence number formatting (NV-YYYY-0001 / COT-YYYY-0001), LATAM date formatting, and mandatory non-fiscal disclaimer constants.
 - [ ] [phase:1][tier:L2][role:impl] Implement docs/js/core/templates.js defining 2 free templates (clasico, moderno), extensible premium skin token descriptors, and an offline local license-key verification hook for future Hotmart expansion.
