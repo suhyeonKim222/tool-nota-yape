@@ -33,3 +33,7 @@ All tasks are atomic, self-verifiable in a single CLI session, and ordered by de
 - [x] [phase:3][tier:L1][role:docs] Create SPANISH_COPY_CHECKLIST.md listing all Spanish UI strings, receipt labels, error messages, and disclaimers with English glosses and native-reviewer sign-off columns.
 - [x] [phase:3][tier:L1][role:docs] Write README.md documenting product pitch, features, zero-cost/local-first architecture, local run instructions, GitHub Pages and Cloudflare Pages deployment from docs/, automated verification commands, and the 2-minute human smoke test.
 - [x] [phase:3][tier:L2][role:review] Run full automated verification (node --test tests/*.test.mjs and python3 scripts/verify_static.py), verify GitHub Pages bundle integrity in docs/, and record final Phase 3 sign-off in REVIEW.md.
+
+## Revision / QA Fixes
+- [ ] [phase:fix][tier:L2][role:fix] Address QA feedback (fb-20261213-130600 in FEEDBACK.md): 원인 불명의 버그 : pdf 저장을 선택할 경우, 맥북 기준 인쇄화면이 나오는데, 이를 취소하면 사파리 전체가 새로고침됨.
+- [ ] [phase:fix][tier:L2][role:fix] Address QA feedback (fb-20261213-130735 in FEEDBACK.md): pdf 생성시 한페이지안에 다 들어가면 좋을 것 같은데, 현재 아래쪽 아주 짧은 한줄때문에 2페이지로 구성됨.

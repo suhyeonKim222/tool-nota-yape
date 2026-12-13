@@ -4,14 +4,14 @@
 
 ## 배포 전 점검
 
-- [ ] `node --test tests/*.test.mjs`와 `python3 scripts/verify_static.py`가 모두 통과하고 [수동 테스트](./TEST_GUIDE.md)가 Pass입니다.
-- [ ] 커밋할 파일과 공개할 Git 이력에 `.env`, 토큰, API 키, 실제 전화번호, 고객 자료, 실제 Yape/Plin QR이 없습니다. `docs/assets/sample-qr.svg`는 데모용입니다.
-- [ ] `git grep -l -E '/Users/[^/[:space:]]+/' HEAD -- .`에서 개인 절대 경로가 나오지 않습니다. 현재 `CHECKPOINTS.md`에 해당 경로가 있으므로 공개 전에 정리하고 기존 커밋의 공개 범위도 확인합니다.
-- [ ] 커밋 후 `git status --porcelain` 출력이 비어 있습니다. `git ls-tree -r --name-only HEAD docs`에 `docs/index.html`, `docs/.nojekyll`, `docs/sw.js`, 매니페스트와 CSS·JS·이미지 파일이 포함됩니다. `docs/`의 리소스 경로는 상대 경로이며 외부 CDN·분석 스크립트와 `node_modules/`가 없습니다.
+- [ ] `node --test tests/*.test.mjs`와 `python3 scripts/verify_static.py`가 통과하고, Safari 인쇄 취소를 포함한 [수동 테스트](./TEST_GUIDE.md)가 Pass입니다.
+- [ ] 공개할 파일과 Git 이력에 `.env`, API 키, 토큰, 실제 전화번호, 고객 정보, 실제 Yape/Plin QR이 없습니다. `docs/assets/sample-qr.svg`는 데모용입니다.
+- [ ] 개인 절대 경로를 검사합니다. `git grep -l -E '[/]Users/[^/[:space:]]+/' HEAD -- .`는 배포 후보 커밋의 파일명을, `git log --format='%h' -G'[/]Users/[^/[:space:]]+/' HEAD -- .`는 후보에서 도달할 수 있는 관련 커밋을 표시합니다. 현재 `CHECKPOINTS.md`와 이력에 개인 경로가 있으므로 공개 푸시 전에 둘 다 점검하고 정리합니다.
+- [ ] `git status --porcelain` 출력이 비어 있습니다. `git ls-tree -r --name-only HEAD docs`로 `index.html`, `.nojekyll`, 서비스 워커, 매니페스트, CSS·JS·이미지의 포함을 확인합니다. `docs/`의 리소스는 상대 경로를 쓰며 외부 CDN, 분석 스크립트, `node_modules/`가 없습니다.
 
 ## 브랜치 병합 및 푸시
 
-2026-12-13 확인 시 `auto/agent-work`에 아직 커밋되지 않은 배포 파일이 있고 원격이 설정되어 있지 않습니다. Git 메타데이터 쓰기 권한이 있는 환경에서 검토한 파일만 먼저 커밋하세요. 승인된 GitHub 저장소를 `git remote add origin <GitHub-저장소-URL>`로 등록한 뒤, 기존 원격이라면 `git fetch origin`으로 `main`의 변경을 확인하고 반영합니다.
+2026-12-13 기준 `docs/`는 `auto/agent-work`에 커밋되어 있습니다. 작업 트리에 `TASKS.md` 변경과 미추적 `FEEDBACK.md`가 있고 원격은 설정되어 있지 않습니다. 배포할 변경을 검토해 필요한 파일만 커밋하고 작업 트리를 정리합니다. 배포 대상 GitHub 저장소를 `git remote add origin <GitHub-저장소-URL>`로 등록합니다. 원격에 `main`이 있다면 `git fetch origin` 후 원격 변경을 로컬 `main`에 먼저 반영합니다.
 
 ```bash
 git switch main && git merge --no-ff auto/agent-work &&
@@ -19,7 +19,7 @@ git switch main && git merge --no-ff auto/agent-work &&
 git status --porcelain
 ```
 
-병합 충돌이 해결되고 검사 통과와 빈 작업 트리 출력이 확인된 뒤 `git push -u origin main`을 실행합니다. `main` 직접 푸시가 제한되면 `git push -u origin auto/agent-work` 후 GitHub에서 `auto/agent-work` → `main` PR을 열어 병합합니다.
+병합한 `main`에서 사전 점검을 모두 통과한 뒤 `git push -u origin main`을 실행합니다. `main` 직접 푸시가 제한되면 동일한 공개 점검을 거쳐 `git push -u origin auto/agent-work`를 실행하고, GitHub에서 `auto/agent-work` → `main` PR을 열어 검사 후 병합합니다.
 
 ## 호스팅 선택
 
