@@ -3,9 +3,9 @@ project: tool-nota-yape
 branch: auto/agent-work
 current_status: ready
 current_phase: 2
-next_task: "[phase:2][tier:L2][role:test] Write unit tests in tests/storage.test.mjs with a mocked Storage adapter covering profile/catalog/history CRUD, counter increments, corrupted JSON recovery, and QuotaExceededError fallback behavior."
-last_completed_task: "[phase:2][tier:L2][role:impl] Implement docs/js/storage/image-compress.js for client-side canvas resizing and compression of uploaded store logos and crisp high-contrast Yape/Plin QR images with strict MIME validation and size budgets."
-last_verified_at: "2026-12-13T08:42:48Z"
+next_task: "[phase:2][tier:L2][role:impl] Implement docs/js/render/exporter.js for PNG download with sanitized filenames, Web Share API file sharing with graceful fallback, WhatsApp plain-text summary builder, and print/PDF trigger."
+last_completed_task: "[phase:2][tier:L3][role:impl] Implement docs/js/render/canvas-renderer.js with pure dynamic layout-metric computation and 2x high-resolution HTML5 Canvas 2D rendering for both free templates, skin tokens, wrapped item rows, optional logo/Yape/Plin QR card, and non-fiscal footer."
+last_verified_at: "2026-12-13T08:46:50Z"
 blockers: []
 ---
 
@@ -27,9 +27,11 @@ blockers: []
 
 - Implemented offline image compression with content validation, proportional canvas resizing, and strict data URL budgets for store logos and payment QR images.
 
+- Implemented pure receipt layout and 2x canvas rendering with wrapped rows, template tokens, local seller images, and Spanish privacy and non-fiscal footers.
+
 ## Next Action
-Execute the next unchecked task in `TASKS.md`:
-- `[phase:2][tier:L2][role:test] Write unit tests in tests/storage.test.mjs with a mocked Storage adapter covering profile/catalog/history CRUD, counter increments, corrupted JSON recovery, and QuotaExceededError fallback behavior.`
+Execute the next unchecked task in the working tree:
+- `[phase:2][tier:L2][role:impl] Implement docs/js/render/exporter.js for PNG download with sanitized filenames, Web Share API file sharing with graceful fallback, WhatsApp plain-text summary builder, and print/PDF trigger.`
 
 ## Completed Tasks
 - `[phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json and scaffold required directories.`
@@ -46,6 +48,8 @@ Execute the next unchecked task in `TASKS.md`:
 
 - `[phase:2][tier:L2][role:impl] Implement docs/js/storage/image-compress.js for client-side canvas resizing and compression of uploaded store logos and crisp high-contrast Yape/Plin QR images with strict MIME validation and size budgets.`
 
+- `[phase:2][tier:L3][role:impl] Implement docs/js/render/canvas-renderer.js with pure dynamic layout-metric computation and 2x high-resolution HTML5 Canvas 2D rendering for both free templates, skin tokens, wrapped item rows, optional logo/Yape/Plin QR card, and non-fiscal footer.`
+
 ## Environment Notes
 - Node.js verified available (`v26.12.0`, native `node --test` supported).
 - Python verified available (`Python 3.12.14`).
@@ -59,3 +63,4 @@ Execute the next unchecked task in `TASKS.md`:
 - CSV verification: all five core modules passed syntax checks. Five focused Node checks passed for BOM, RFC 4180 escaping, formula neutralization, filtering, mixed-currency summaries, exact decimal formatting, and overflow. The repository test command discovered zero test files.
 - Storage verification: all 13 repository tests, all six JavaScript module syntax checks, and five focused mocked-storage checks passed.
 - Image compression verification: all 13 repository tests, all seven JavaScript module syntax checks, and six focused mocked-canvas checks passed. Headless Chrome did not produce a smoke-test result, so browser rendering and payment-app scanning are unverified.
+- Renderer verification: all eight application modules passed `node --check`, all 20 working-tree tests passed, and eight inline mocked-canvas scenarios passed across sales, quotes and four skins. Browser output and QR scanning remain unverified.
