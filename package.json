@@ -1,0 +1,11 @@
+{
+  "name": "tool-nota-yape",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:core": "node --test tests/core.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

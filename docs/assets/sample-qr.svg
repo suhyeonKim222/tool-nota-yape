@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Código QR de demostración</title>
+  <desc id="desc">Gráfico sintético no válido para pagos Yape ni Plin.</desc>
+  <rect width="256" height="256" rx="18" fill="#fff"/>
+  <g fill="#171717">
+    <!-- Decorative modules only; this is deliberately not an encoded payment QR. -->
+    <path d="M16 16h72v72H16zM168 16h72v72h-72zM16 168h72v72H16z"/>
+    <path fill="#fff" d="M28 28h48v48H28zM180 28h48v48h-48zM28 180h48v48H28z"/>
+    <path d="M40 40h24v24H40zM192 40h24v24h-24zM40 192h24v24H40z"/>
+    <path d="M104 16h16v16h-16zM136 16h16v16h-16zM104 40h24v16h-24zM144 48h16v24h-16zM104 72h16v16h-16zM128 80h16v16h-16zM96 104h24v16H96zM128 104h16v24h-16zM152 104h24v16h-24zM192 104h16v24h-16zM224 104h16v16h-16zM16 104h16v24H16zM48 104h24v16H48zM80 128h16v24H80zM104 136h24v16h-24zM144 136h16v24h-16zM176 136h24v16h-24zM216 136h24v16h-24zM16 136h24v16H16zM48 144h16v24H48zM96 168h16v24H96zM120 168h24v16h-24zM152 176h16v24h-16zM184 168h16v16h-16zM216 168h24v16h-24zM104 200h24v16h-24zM144 208h24v16h-24zM176 200h16v24h-16zM208 208h32v16h-32z"/>
+  </g>
+  <rect x="93" y="103" width="70" height="54" rx="8" fill="#742284"/>
+  <text x="128" y="126" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">DEMO</text>
+  <text x="128" y="143" fill="#fff" font-family="Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle">NO REAL</text>
+</svg>

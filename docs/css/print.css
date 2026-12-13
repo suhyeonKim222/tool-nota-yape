@@ -1,0 +1,32 @@
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #000;
+  }
+
+  body > :not(#print-receipt) { display: none !important; }
+
+  #print-receipt {
+    display: block;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #print-receipt canvas {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 144mm);
+    /* A4 height minus the two page margins. */
+    max-height: 273mm;
+    margin-inline: auto;
+    break-inside: avoid;
+  }
+}

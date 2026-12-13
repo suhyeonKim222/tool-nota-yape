@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Cotizador y Nota de Venta con QR Yape o Plin</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/print.css" media="print">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width header-content">
+      <div>
+        <h1>Cotizador y Nota de Venta</h1>
+        <p>Prepara tu documento con un QR de Yape o Plin.</p>
+      </div>
+      <nav aria-label="Secciones de la página">
+        <a href="#receipt-editor">Editar</a>
+        <a href="#receipt-preview">Vista previa</a>
+        <a href="#history">Historial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <aside class="notice" aria-label="Privacidad y validez del documento">
+      <p>Tu historial de ventas, tu logo y tu código QR se guardan solo en tu dispositivo.</p>
+      <p id="document-disclaimer">Documento no tributario — Nota de Venta interna (no válido como comprobante SUNAT)</p>
+    </aside>
+    <noscript><p class="notice">Activa JavaScript para calcular, guardar y exportar tus documentos.</p></noscript>
+    <p id="storage-notice" class="notice" role="status" hidden></p>
+
+    <div class="workspace">
+      <section id="receipt-editor" class="editor panel" aria-labelledby="editor-heading">
+        <div class="section-heading">
+          <h2 id="editor-heading">Nuevo documento</h2>
+          <button id="load-demo" class="button-secondary" type="button">Probar con un ejemplo</button>
+        </div>
+
+        <form id="receipt-form" autocomplete="off">
+          <fieldset>
+            <legend>Datos del documento</legend>
+            <div class="fields">
+              <label>
+                Tipo de documento
+                <select name="type">
+                  <option value="sale">Nota de Venta</option>
+                  <option value="quote">Cotización</option>
+                </select>
+              </label>
+              <label>
+                Moneda
+                <select name="currency">
+                  <option value="PEN">Sol peruano (S/)</option>
+                  <option value="USD">Dólar estadounidense (USD)</option>
+                  <option value="COP">Peso colombiano (COP)</option>
+                  <option value="MXN">Peso mexicano (MXN)</option>
+                </select>
+              </label>
+              <label>
+                Fecha
+                <input name="date" type="date">
+              </label>
+              <label>
+                Cliente (opcional)
+                <input name="customerName" type="text">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Productos o servicios</legend>
+            <div class="item-list" id="receipt-items">
+              <div class="item-row">
+                <label class="item-name">
+                  Descripción
+                  <input name="itemName" type="text" required>
+                </label>
+                <label>
+                  Cantidad
+                  <input name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric" required>
+                </label>
+                <label>
+                  Precio unitario
+                  <input name="unitPrice" type="text" inputmode="decimal" required>
+                </label>
+                <button class="button-secondary remove-item" type="button">Quitar</button>
+              </div>
+            </div>
+            <div class="actions">
+              <button id="add-item" class="button-secondary" type="button">Agregar producto</button>
+              <a href="#catalog">Ver catálogo</a>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Descuento, IGV y delivery</legend>
+            <div class="fields">
+              <label>
+                Tipo de descuento
+                <select name="discountType">
+                  <option value="none">Sin descuento</option>
+                  <option value="fixed">Monto fijo</option>
+                  <option value="percent">Porcentaje</option>
+                </select>
+              </label>
+              <label>
+                Valor del descuento
+                <input name="discountValue" type="text" inputmode="decimal" value="0">
+              </label>
+              <label>
+                IGV
+                <select name="taxMode">
+                  <option value="none">Sin IGV</option>
+                  <option value="included">IGV incluido</option>
+                  <option value="excluded">Más IGV</option>
+                </select>
+              </label>
+              <label>
+                Tasa de IGV (%)
+                <input name="taxRate" type="number" min="0" max="30" step="0.01" value="18" inputmode="decimal">
+              </label>
+              <label>
+                Delivery
+                <input name="delivery" type="text" inputmode="decimal" value="0">
+              </label>
+              <label>
+                Estado del pago
+                <select name="status">
+                  <option value="">Sin indicar</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="Pagado">Pagado</option>
+                </select>
+              </label>
+              <label class="field-wide">
+                Nota para el cliente (opcional)
+                <textarea name="notes" rows="2"></textarea>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Negocio y forma de pago</legend>
+            <div class="fields">
+              <label>
+                Nombre del negocio
+                <input name="sellerName" type="text">
+              </label>
+              <label>
+                Teléfono (opcional)
+                <input name="sellerPhone" type="tel">
+              </label>
+              <label>
+                Dirección (opcional)
+                <input name="sellerAddress" type="text">
+              </label>
+              <label>
+                Forma de pago
+                <select name="paymentMethod">
+                  <option value="">Sin indicar</option>
+                  <option value="Yape">Yape</option>
+                  <option value="Plin">Plin</option>
+                  <option value="Efectivo">Efectivo</option>
+                  <option value="Transferencia">Transferencia</option>
+                </select>
+              </label>
+              <label>
+                Logo (opcional)
+                <input name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+              </label>
+              <label>
+                QR de Yape o Plin (opcional)
+                <input name="paymentQr" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+              </label>
+            </div>
+            <div class="actions">
+              <button id="remove-logo" class="button-secondary" type="button" hidden>Quitar logo</button>
+              <button id="remove-qr" class="button-secondary" type="button" hidden>Quitar QR</button>
+            </div>
+          </fieldset>
+
+          <p id="form-status" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section id="receipt-preview" class="preview panel" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Vista previa</h2>
+        <label>
+          Plantilla
+          <select name="templateId" form="receipt-form">
+            <option value="clasico">Clásico Bodega</option>
+            <option value="moderno">Moderno WhatsApp</option>
+            <option value="boutique-rosa">Boutique Rosa (vista previa Pro)</option>
+            <option value="gourmet-oscuro">Gourmet Oscuro (vista previa Pro)</option>
+          </select>
+        </label>
+        <div class="preview-surface">
+          <p id="preview-placeholder">Agrega un producto o servicio para ver tu documento.</p>
+          <canvas id="receipt-canvas" aria-label="Vista previa del documento" role="img" hidden></canvas>
+        </div>
+        <dl id="receipt-totals" class="totals" aria-live="polite">
+          <div><dt>Subtotal</dt><dd id="receipt-subtotal">S/ 0.00</dd></div>
+          <div id="discount-total-row" hidden><dt>Descuento</dt><dd id="receipt-discount"></dd></div>
+          <div id="tax-total-row" hidden><dt id="tax-total-label">IGV</dt><dd id="receipt-tax"></dd></div>
+          <div id="delivery-total-row" hidden><dt>Delivery</dt><dd id="receipt-delivery"></dd></div>
+          <div class="grand-total"><dt>Total</dt><dd id="receipt-total">S/ 0.00</dd></div>
+        </dl>
+        <div class="export-actions">
+          <button id="share-receipt" class="button-primary" type="button" disabled>Compartir por WhatsApp</button>
+          <button id="download-png" class="button-secondary" type="button" disabled>Descargar PNG</button>
+          <button id="print-pdf" class="button-secondary" type="button" disabled>Imprimir o guardar PDF</button>
+          <button id="save-receipt" class="button-secondary" type="button" disabled>Guardar en el historial</button>
+          <button id="copy-summary" class="button-secondary" type="button" hidden>Copiar mensaje</button>
+        </div>
+        <p id="export-status" role="status" hidden></p>
+      </section>
+    </div>
+
+    <div class="records">
+      <section id="catalog" class="panel" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Catálogo</h2>
+        <form id="catalog-form" class="fields" autocomplete="off">
+          <label>
+            Nombre del producto
+            <input name="name" type="text" required>
+          </label>
+          <label>
+            Precio unitario
+            <input name="unitPrice" type="text" inputmode="decimal" required>
+          </label>
+          <button id="save-product" class="button-secondary" type="submit">Guardar producto</button>
+        </form>
+        <p id="catalog-empty" class="muted">Aún no tienes productos guardados.</p>
+        <ul id="catalog-items" class="record-list" hidden></ul>
+      </section>
+
+      <section id="history" class="panel" aria-labelledby="history-heading">
+        <h2 id="history-heading">Historial</h2>
+        <label>
+          Filtrar por mes
+          <input id="history-month" type="month">
+        </label>
+        <div class="actions">
+          <button id="clear-history-filter" class="button-secondary" type="button" disabled>Ver todos</button>
+          <button id="export-csv" class="button-secondary" type="button" disabled>Exportar ventas a CSV</button>
+        </div>
+        <p id="history-empty" class="muted">Aún no tienes documentos guardados.</p>
+        <ul id="history-items" class="record-list" hidden></ul>
+      </section>
+    </div>
+  </main>
+
+  <div id="print-receipt">
+    <p>Prepara un documento antes de imprimir.</p>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
