@@ -3,9 +3,9 @@ project: tool-nota-yape
 branch: auto/agent-work
 current_status: ready
 current_phase: 2
-next_task: "[phase:2][tier:L2][role:impl] Implement docs/js/storage/image-compress.js for client-side canvas resizing and compression of uploaded store logos and crisp high-contrast Yape/Plin QR images with strict MIME validation and size budgets."
-last_completed_task: "[phase:2][tier:L2][role:impl] Implement docs/js/storage/store.js with versioned localStorage persistence (business profile, product catalog, sequence counters, capped receipt history, template preferences) and automatic in-memory fallback on quota or privacy errors."
-last_verified_at: "2026-12-13T08:39:31Z"
+next_task: "[phase:2][tier:L2][role:test] Write unit tests in tests/storage.test.mjs with a mocked Storage adapter covering profile/catalog/history CRUD, counter increments, corrupted JSON recovery, and QuotaExceededError fallback behavior."
+last_completed_task: "[phase:2][tier:L2][role:impl] Implement docs/js/storage/image-compress.js for client-side canvas resizing and compression of uploaded store logos and crisp high-contrast Yape/Plin QR images with strict MIME validation and size budgets."
+last_verified_at: "2026-12-13T08:42:48Z"
 blockers: []
 ---
 
@@ -25,9 +25,11 @@ blockers: []
 
 - Implemented versioned local storage for profiles, products, counters, up to 200 recent receipts and template preferences, with an in-memory fallback and a Spanish notice.
 
+- Implemented offline image compression with content validation, proportional canvas resizing, and strict data URL budgets for store logos and payment QR images.
+
 ## Next Action
 Execute the next unchecked task in `TASKS.md`:
-- `[phase:2][tier:L2][role:impl] Implement docs/js/storage/image-compress.js for client-side canvas resizing and compression of uploaded store logos and crisp high-contrast Yape/Plin QR images with strict MIME validation and size budgets.`
+- `[phase:2][tier:L2][role:test] Write unit tests in tests/storage.test.mjs with a mocked Storage adapter covering profile/catalog/history CRUD, counter increments, corrupted JSON recovery, and QuotaExceededError fallback behavior.`
 
 ## Completed Tasks
 - `[phase:1][tier:L1][role:arch] Create minimal zero-dependency package.json and scaffold required directories.`
@@ -42,6 +44,8 @@ Execute the next unchecked task in `TASKS.md`:
 
 - `[phase:2][tier:L2][role:impl] Implement docs/js/storage/store.js with versioned localStorage persistence (business profile, product catalog, sequence counters, capped receipt history, template preferences) and automatic in-memory fallback on quota or privacy errors.`
 
+- `[phase:2][tier:L2][role:impl] Implement docs/js/storage/image-compress.js for client-side canvas resizing and compression of uploaded store logos and crisp high-contrast Yape/Plin QR images with strict MIME validation and size budgets.`
+
 ## Environment Notes
 - Node.js verified available (`v26.12.0`, native `node --test` supported).
 - Python verified available (`Python 3.12.14`).
@@ -54,3 +58,4 @@ Execute the next unchecked task in `TASKS.md`:
 - Template verification: all core modules passed syntax checks and four focused Node tests passed. The repository test command discovered zero test files.
 - CSV verification: all five core modules passed syntax checks. Five focused Node checks passed for BOM, RFC 4180 escaping, formula neutralization, filtering, mixed-currency summaries, exact decimal formatting, and overflow. The repository test command discovered zero test files.
 - Storage verification: all 13 repository tests, all six JavaScript module syntax checks, and five focused mocked-storage checks passed.
+- Image compression verification: all 13 repository tests, all seven JavaScript module syntax checks, and six focused mocked-canvas checks passed. Headless Chrome did not produce a smoke-test result, so browser rendering and payment-app scanning are unverified.
