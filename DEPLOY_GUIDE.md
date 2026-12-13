@@ -4,16 +4,16 @@
 
 ## 배포 전 점검
 
-- [ ] Node.js 20+에서 `node --test tests/*.test.mjs`, Python 3에서 `python3 scripts/verify_static.py`가 통과합니다. [수동 가이드](./TEST_GUIDE.md)의 A4 PDF 한 페이지, Safari 인쇄 취소, 오프라인 재실행을 확인합니다.
-- [ ] 배포 후보의 파일과 공개할 Git 이력에 `.env`, API 키, 토큰, 실제 전화번호, 고객 정보, 실제 결제 QR이 없습니다. `docs/assets/sample-qr.svg`는 합성 데모입니다.
-- [ ] 개인 절대 경로가 없습니다. 배포 후보를 체크아웃한 뒤 `git grep -l -E '[/]Users/[^/[:space:]]+/' HEAD -- .`와 `git log --format='%h' -G'[/]Users/[^/[:space:]]+/' HEAD -- .`로 현재 파일과 이력을 확인합니다. 현재 `CHECKPOINTS.md`와 이력에서 발견되므로 공개 푸시 전에 둘 다 정리합니다.
+- [ ] Node.js 20+에서 `node --test tests/*.test.mjs`, Python 3에서 `python3 scripts/verify_static.py`가 통과합니다. [수동 테스트 가이드](./TEST_GUIDE.md)에서 A4 PDF 한 페이지, Safari 인쇄 취소, 오프라인 재실행을 포함한 모든 항목이 Pass입니다.
+- [ ] 배포 후보의 파일과 푸시할 브랜치·태그의 이력에 `.env`, API 키, 토큰, 실제 전화번호, 고객 정보, 실제 결제 QR이 없습니다. `docs/assets/sample-qr.svg`는 합성 데모입니다.
+- [ ] 개인 경로가 없습니다. 후보를 체크아웃한 뒤 `git grep -l -E '[/]Users/[^/[:space:]]+/' HEAD -- .`와 `git log -m --format='%h' -G'[/]Users/[^/[:space:]]+/' HEAD -- .`로 현재 파일과 이력을 확인합니다. 이 브랜치의 `CHECKPOINTS.md`와 과거 커밋에서 개인 경로가 확인됐으므로 공개 푸시 전 두 곳 모두 점검을 통과해야 합니다.
 - [ ] `git status --porcelain` 출력이 비어 있습니다. `git ls-tree -r --name-only HEAD docs`에서 `index.html`, `.nojekyll`, `sw.js`, 매니페스트, CSS·JS·이미지가 커밋에 들어 있는지 확인합니다. `docs/`의 앱 리소스는 상대 경로를 쓰며 외부 CDN이나 분석 스크립트가 없습니다.
 
 ## 병합 및 푸시
 
-1. `auto/agent-work`의 변경을 검토하고 배포할 파일을 커밋합니다. 2026-12-13 기준 PDF 페이지 수정(`docs/css/print.css`, `docs/sw.js`)은 작업 트리에 있으며, `STATE.md`에 Git 인덱스 쓰기 제한이 기록되어 있습니다. 수정이 배포 후보 커밋에 들어갔는지 확인합니다.
-2. 배포 대상 GitHub 저장소를 준비합니다. 현재 원격이 없으므로 `git remote add origin <GitHub-저장소-URL>`로 등록합니다. 원격 `main`이 있다면 `git fetch origin` 후 원격 변경을 로컬 `main`에 반영합니다.
-3. `git switch main && git merge --no-ff auto/agent-work`로 병합합니다. 병합한 `main`에서 사전 점검을 다시 통과한 뒤 `git push -u origin main`을 실행합니다. 보호 규칙이 PR을 요구하면 사전 점검을 통과한 `auto/agent-work`를 `git push -u origin auto/agent-work`로 푸시하고 `main` 대상 PR을 병합합니다.
+1. `auto/agent-work`의 변경을 검토하고 배포할 파일을 커밋합니다. PDF 페이지 넘김 수정(`docs/css/print.css`, `docs/sw.js`)은 `64be781`에 들어 있습니다. 병합 후보에서도 인쇄 스타일의 `max-height: 250mm`와 서비스 워커 캐시 버전 갱신을 확인합니다.
+2. 배포 대상 GitHub 저장소를 준비합니다. 이 로컬 저장소에는 원격이 등록되어 있지 않으므로 `git remote add origin <GitHub-저장소-URL>`로 연결합니다. 원격에 `main`이 있으면 `git fetch origin` 후 `git switch main && git merge origin/main`으로 원격 변경을 반영합니다. 충돌하면 해결하고 검사를 다시 실행합니다.
+3. `git switch main && git merge --no-ff auto/agent-work`로 병합합니다. 병합한 `main`에서 위 점검을 모두 통과하면 `git push -u origin main`을 실행합니다. `main` 보호 규칙이 PR을 요구하는 저장소에서는 점검을 통과한 `auto/agent-work`를 `git push -u origin auto/agent-work`로 올려 `main` 대상 PR을 병합합니다.
 
 ## 무료 호스팅 선택
 
