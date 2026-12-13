@@ -69,3 +69,24 @@
   2. [ ] 단위 테스트 빠른 검증: `cd /Users/suhyeonkim/AI_task/tool-nota-yape && pytest`
   3. [ ] 정적 페이지/문서 시각 확인: `/Users/suhyeonkim/AI_task/tool-nota-yape` 내 생성된 `.html` 또는 `docs/` 파일 열기
   4. [ ] 진행 상태 및 리뷰 로그 확인: `/Users/suhyeonkim/AI_task/tool-nota-yape/STATE.md` · `/Users/suhyeonkim/AI_task/tool-nota-yape/REVIEW.md`
+
+---
+
+## Phase 3: Offline PWA, Native-Review Copy Sheet & GitHub Pages Packaging 완료 체크포인트
+
+- **완료 시각 (America/Lima)**: `2026-12-13T04:13:39-05:00`
+- **Git 태그**: `checkpoint/tool-nota-yape-phase-3-20261213-0413`
+- **해당 Phase 완료 태스크 (`5개`)**:
+  - [x] Implement offline PWA support with docs/manifest.webmanifest, docs/sw.js (relative-path cache-first pre-caching and versioned cache cleanup), docs/.nojekyll, and Service Worker registration in docs/js/app.js.
+  - [x] Implement scripts/verify_static.py and tests/static.test.mjs to verify zero external CDN/network URLs in docs/, valid relative asset and ES module links, complete Service Worker PRECACHE_ASSETS coverage, JS syntax validity, privacy/non-fiscal copy presence, and secrets hygiene.
+  - [x] Create SPANISH_COPY_CHECKLIST.md listing all Spanish UI strings, receipt labels, error messages, and disclaimers with English glosses and native-reviewer sign-off columns.
+  - [x] Write README.md documenting product pitch, features, zero-cost/local-first architecture, local run instructions, GitHub Pages and Cloudflare Pages deployment from docs/, automated verification commands, and the 2-minute human smoke test.
+  - [x] Run full automated verification (node --test tests/*.test.mjs and python3 scripts/verify_static.py), verify GitHub Pages bundle integrity in docs/, and record final Phase 3 sign-off in REVIEW.md.
+- **해당 Phase 커밋 내역**:
+  - 신규 커밋 없음 (또는 로컬 시뮬레이션)
+- **주요 생성/수정 파일**:
+  - `TASKS.md`, `STATE.md`
+- **2분 수동 점검 체크리스트**:
+  1. [ ] Git 스냅샷 비교: `git -C /Users/suhyeonkim/AI_task/tool-nota-yape show --stat checkpoint/tool-nota-yape-phase-3-20261213-0413`
+  2. [ ] 단위 테스트 빠른 검증: `cd /Users/suhyeonkim/AI_task/tool-nota-yape && pytest`
+  3. [ ] 진행 상태 및 리뷰 로그 확인: `/Users/suhyeonkim/AI_task/tool-nota-yape/STATE.md` · `/Users/suhyeonkim/AI_task/tool-nota-yape/REVIEW.md`
